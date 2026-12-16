@@ -8,13 +8,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
 
-import org.eclipse.microprofile.config.Config;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.quarkus.logging.Log;
 import io.smallrye.common.os.OS;
+import io.smallrye.config.Config;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 public class KiotaCodeGenConfig {
     static final String KIOTA_CONFIG_PREFIX = "quarkus.kiota";
@@ -42,14 +41,14 @@ public class KiotaCodeGenConfig {
     private static final String INCLUDE_PATH = ".include-path";
     private static final String EXCLUDE_PATH = ".exclude-path";
     private static final List<String> DEFAULT_SERIALIZER = List.of(
-            "io.kiota.serialization.json.quarkus.JsonSerializationWriterFactory",
+            "io.kiota.serialization.json3.quarkus.JsonSerializationWriterFactory",
             "com.microsoft.kiota.serialization.TextSerializationWriterFactory",
             "com.microsoft.kiota.serialization.FormSerializationWriterFactory",
             "com.microsoft.kiota.serialization.MultipartSerializationWriterFactory");
     private static final String SERIALIZER = ".serializer";
 
     private static final List<String> DEFAULT_DESERIALIZER = List.of(
-            "io.kiota.serialization.json.quarkus.JsonParseNodeFactory",
+            "io.kiota.serialization.json3.quarkus.JsonParseNodeFactory",
             "com.microsoft.kiota.serialization.TextParseNodeFactory",
             "com.microsoft.kiota.serialization.FormParseNodeFactory");
     private static final String DESERIALIZER = ".deserializer";
@@ -108,9 +107,8 @@ public class KiotaCodeGenConfig {
                     return null;
                 }
 
-                ObjectMapper mapper = new ObjectMapper();
-                JsonNode latestVersionJson = mapper.readTree(response.body());
-                String latestVersion = latestVersionJson.get("name").asText();
+                JsonNode latestVersionJson = JsonMapper.builder().build().readTree(response.body());
+                String latestVersion = latestVersionJson.get("name").asString();
                 if (latestVersion.startsWith("v")) {
                     latestVersion = latestVersion.substring(1);
                 }
@@ -121,7 +119,7 @@ public class KiotaCodeGenConfig {
                                 + " explicitly.",
                         e);
                 return null;
-            } catch (IOException e) {
+            } catch (IOException | JacksonException e) {
                 Log.warn(
                         "Failed to retrieve the latest Kiota version, please provide it"
                                 + " explicitly.",
