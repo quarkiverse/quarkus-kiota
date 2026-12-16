@@ -6,14 +6,13 @@ For example, when using the VertX HTTP client you can configure a Bearer Access 
 ----
 OAuth2Options options =
         new OAuth2Options()
-                .setFlow(OAuth2FlowType.CLIENT)
                 .setClientId(CLIENT_ID)
                 .setTokenPath(keycloakUrl + "token")
                 .setClientSecret(CLIENT_SECRET);
 
 OAuth2Auth oAuth2Auth = OAuth2Auth.create(vertx, options);
 
-Oauth2Credentials oauth2Credentials = new Oauth2Credentials();
+Oauth2Credentials oauth2Credentials = new Oauth2Credentials().setFlow(OAuth2FlowType.CLIENT);
 
 OAuth2WebClient oAuth2WebClient =
         OAuth2WebClient.create(WebClient.create(vertx), oAuth2Auth)

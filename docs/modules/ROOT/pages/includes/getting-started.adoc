@@ -63,7 +63,7 @@ Now add the additional dependencies to compile the project:
 </dependency>
 <dependency>
   <groupId>io.kiota</groupId>
-  <artifactId>kiota-serialization-jackson-quarkus</artifactId>
+  <artifactId>kiota-serialization-jackson3-quarkus</artifactId>
   <version>{version}</version>
 </dependency>
 <dependency>

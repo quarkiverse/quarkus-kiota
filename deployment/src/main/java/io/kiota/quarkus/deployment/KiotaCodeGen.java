@@ -23,8 +23,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.eclipse.microprofile.config.Config;
-
 import io.kiota.quarkus.KiotaCodeGenConfig;
 import io.quarkus.bootstrap.prebuild.CodeGenException;
 import io.quarkus.deployment.CodeGenContext;
@@ -32,6 +30,7 @@ import io.quarkus.deployment.CodeGenProvider;
 import io.quarkus.logging.Log;
 import io.smallrye.common.cpu.CPU;
 import io.smallrye.common.os.OS;
+import io.smallrye.config.Config;
 
 /**
  * Code generation for Kiota. Generates java classes from OpenAPI files placed in either src/main/openapi or src/test/openapi
@@ -50,8 +49,12 @@ public abstract class KiotaCodeGen implements CodeGenProvider {
         return "kiota";
     }
 
-    @Override
     public abstract String inputExtension();
+
+    @Override
+    public String[] inputExtensions() {
+        return new String[] { inputExtension() };
+    }
 
     @Override
     public String inputDirectory() {

@@ -42,7 +42,7 @@
     </dependency>
     <dependency>
       <groupId>io.kiota</groupId>
-      <artifactId>kiota-serialization-jackson-quarkus</artifactId>
+      <artifactId>kiota-serialization-jackson3-quarkus</artifactId>
       <version>${kiota-extra.libs.version}</version>
     </dependency>
     <dependency>
@@ -67,7 +67,7 @@
 
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>

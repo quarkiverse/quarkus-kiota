@@ -4,7 +4,7 @@
   <parent>
     <groupId>io.quarkiverse</groupId>
     <artifactId>quarkiverse-parent</artifactId>
-    <version>22</version>
+    <version>26</version>
   </parent>
 
   <groupId>io.quarkiverse.kiota</groupId>
@@ -50,9 +50,9 @@
   </scm>
 
   <properties>
-    <quarkus.version>3.39.3</quarkus.version>
+    <quarkus.version>4.0.2</quarkus.version>
     <kiota.libs.version>1.10.4</kiota.libs.version>
-    <kiota-extra.libs.version>0.0.39</kiota-extra.libs.version>
+    <kiota-extra.libs.version>0.0.40</kiota-extra.libs.version>
   </properties>
   <dependencyManagement>
     <dependencies>
