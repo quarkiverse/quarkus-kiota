@@ -50,7 +50,7 @@
   </scm>
 
   <properties>
-    <quarkus.version>4.0.2</quarkus.version>
+    <quarkus.version>4.0.2.1</quarkus.version>
     <kiota.libs.version>1.10.4</kiota.libs.version>
     <kiota-extra.libs.version>0.0.40</kiota-extra.libs.version>
   </properties>
